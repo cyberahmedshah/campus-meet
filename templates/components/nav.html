@@ -1,0 +1,8 @@
+{% from "components/ui.html" import icon, avatar %}
+<nav class="nav" aria-label="Main">
+  <a class="brand brand-s" href="{{ url_for('feed') }}"><span class="mark"></span>Campus Circle</a>
+  {% for ep, label, ic in [('feed','Home','home'),('events','Events','calendar'),('create','Create','plus'),('discover','Discover','compass'),('profile','Profile','user')] %}
+  <a href="{{ url_for(ep) }}" class="tab{{ ' on' if active == ep }}{{ ' mk' if ep == 'create' }}" aria-label="{{ label }}"{% if active == ep %} aria-current="page"{% endif %}>{{ icon(ic) }}<span class="lbl">{{ label }}</span></a>
+  {% endfor %}
+  <div class="me-s">{{ avatar(g.user['name'], g.user['id']) }}<div><b>{{ g.user['name'] }}</b><a href="{{ url_for('logout') }}">Log out</a></div></div>
+</nav>

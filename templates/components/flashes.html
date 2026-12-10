@@ -1,0 +1,4 @@
+{% for cat, msg in get_flashed_messages(with_categories=true) %}
+  {% if cat == 'demo' %}<div class="demo"><small>Demo inbox, your code</small><b>{{ msg }}</b></div>
+  {% else %}<div class="flash {{ cat }}" role="alert">{{ msg }}</div>{% endif %}
+{% endfor %}

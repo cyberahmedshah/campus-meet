@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar %}
+{% block title %}Home | Campus Circle{% endblock %}
+{% block content %}
+<header class="topbar">
+  <div class="brand"><span class="mark"></span>Campus Circle</div>
+  <button class="icon-btn" data-toast="You're all caught up" aria-label="Notifications">{{ icon('bell') }}</button>
+</header>
+<a class="composer" href="{{ url_for('create') }}">
+  {{ avatar(g.user['name'], g.user['id']) }}
+  <span class="ph">What's on your mind, {{ g.user['name'].split()[0] }}?</span>
+  <span class="btn xs">Post</span>
+</a>
+{% for p in posts %}{% include "components/post_card.html" %}{% endfor %}
+{% endblock %}

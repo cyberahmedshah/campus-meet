@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "components/ui.html" import icon, avatar %}
+{% block title %}Discover | Campus Circle{% endblock %}
+{% block mainclass %}wide{% endblock %}
+{% block content %}
+<h1>Discover your campus</h1>
+<p class="mute lead">Find people, activities, and communities worth joining.</p>
+<div class="search">{{ icon('search') }}<input type="search" data-search placeholder="Search students, societies, and activities" aria-label="Search"></div>
+<p class="mute" id="noRes" hidden>Nothing matches that search. Try a different word.</p>
+
+<h2 class="sec">People you may know</h2>
+<div class="h-scroll">
+  {% for n, d, a in people %}
+  <div class="person" data-q="{{ (n ~ ' ' ~ d)|lower }}">{{ avatar(n, a, 'lg') }}<b>{{ n }}</b><span class="mute">{{ d }}</span>
+    <button class="btn ghost xs" data-follow data-on="Following" data-off="Follow">Follow</button></div>
+  {% endfor %}
+</div>
+
+<h2 class="sec">Popular right now</h2>
+<div class="act-grid">
+  {% for t, s in activities %}<div class="activity t{{ loop.index0 % 3 }}" data-q="{{ (t ~ ' ' ~ s)|lower }}"><b>{{ t }}</b><span>{{ s }}</span></div>{% endfor %}
+</div>
+
+<h2 class="sec">Societies and groups</h2>
+<div class="socs">
+  {% for n, m, d, a in societies %}
+  <div class="soc" data-q="{{ (n ~ ' ' ~ d)|lower }}"><span class="thumb art {{ a }}"></span><div><b>{{ n }}</b><p class="mute">{{ m }}. {{ d }}</p></div>
+    <button class="btn ghost xs" data-follow data-on="Joined" data-off="Join">Join</button></div>
+  {% endfor %}
+</div>
+
+<h2 class="sec">Announcements</h2>
+{% for t, b, f, w in notices %}<div class="note" data-q="{{ (t ~ ' ' ~ b)|lower }}"><b>{{ t }}</b><p>{{ b }}</p><span class="mute">{{ f }}, {{ w }}</span></div>{% endfor %}
+{% endblock %}
