@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Circle – Sign Up</title>
+<meta name="claude:search" content="Sign up flow for Campus Circle, a university-only social network: account details, email code (OTP), campus details, student card camera check, then an account-confirmation and welcome screen. Plum brand band on top, lavender form below, purple accent, light and dark modes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#171522;--purple:#987BFF;--bg:#F4F0FF;--ink:#171522;--mute:#6a6582;--line:#d6cdf3;--field:#fff;--err:#c2264a;--r:6px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12111A;--ink:#F4F0FF;--mute:#a29db8;--line:#2c2a3b;--field:#1a1826;--err:#ff7a95;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12111A;--ink:#F4F0FF;--mute:#a29db8;--line:#2c2a3b;--field:#1a1826;--err:#ff7a95;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:is(button,a,input,select):focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.shell{display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:100dvh}
+.brand{background:var(--plum);color:#F4F0FF;padding:24px max(24px,calc((100vw - 400px)/2)) 28px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.logo{display:flex;align-items:center;gap:12px;font:600 22px "Fraunces",Georgia,serif;letter-spacing:-.01em}
+.mark{width:30px;height:30px;border-radius:50%;border:4px solid var(--purple);position:relative}
+.mark::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#F4F0FF;top:-5px;right:1px}
+h1.hero{margin:0;font:600 clamp(40px,12vw,56px)/.96 "Fraunces",Georgia,serif;letter-spacing:-.035em}
+h1.hero em{font-style:italic;font-weight:500;color:var(--purple);position:relative;display:inline-block}
+h1.hero svg{position:absolute;left:-9%;top:-14%;width:118%;height:128%;overflow:visible;pointer-events:none}
+h1.hero path{fill:none;stroke:#F4F0FF;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.panel{display:flex;flex-direction:column;padding:28px max(24px,calc((100vw - 400px)/2)) 36px}
+.stage{margin:0;width:100%}
+.view{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.eyebrow::before{content:"";width:22px;height:3px;background:var(--purple)}
+h2{margin:0 0 6px;font:600 26px/1.15 "Fraunces",Georgia,serif;letter-spacing:-.015em}
+.sub{margin:0 0 24px;color:var(--mute);font-size:14.5px}
+.steps{display:flex;gap:6px;margin:0 0 20px}
+.steps i{flex:1;height:3px;background:var(--line)}
+.steps i.on{background:var(--purple)}
+.f{margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.in{display:flex;align-items:center;background:var(--field);border:1.5px solid var(--line);border-radius:var(--r);transition:border-color .15s,box-shadow .15s}
+.in:focus-within{border-color:var(--purple);box-shadow:0 0 0 3px rgba(152,123,255,.28)}
+.in.bad{border-color:var(--err)}
+.in input,.in select{flex:1;min-width:0;height:44px;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;padding:0 14px;border-radius:var(--r)}
+.in select{appearance:none;cursor:pointer;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a85a0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.in select option{color:#171522}
+.in input::placeholder{color:var(--mute);opacity:.75}
+.eye{border:0;background:none;color:var(--mute);cursor:pointer;height:44px;width:44px;display:grid;place-items:center}
+.eye:hover{color:var(--ink)}
+.er{margin:5px 0 0;font-size:13px;color:var(--err)}
+.er:empty{display:none}
+.hint{font-size:12.5px;color:var(--mute);margin:5px 0 0}
+.link{color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--purple);text-decoration-thickness:3px;text-underline-offset:4px;background:none;border:0;cursor:pointer;padding:0}
+.link:hover{color:var(--purple)}
+.btn{width:100%;height:46px;border:0;border-radius:var(--r);background:var(--purple);color:#171522;font:700 15px "DM Sans",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s,background .15s}
+.btn:hover{background:#a88fff}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);width:auto;padding:0 18px}
+.btn.ghost:hover{border-color:var(--purple)}
+.btns{display:flex;gap:10px}
+.btns .btn:last-child{flex:1}
+.alt{margin:18px 0 0;font-size:13.5px;color:var(--mute)}
+.verify{display:flex;gap:12px;align-items:flex-start;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.verify svg{flex:none;color:var(--purple);margin-top:2px}
+svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.link:disabled{opacity:.5;cursor:default;text-decoration-color:var(--line)}
+.otp{display:flex;gap:8px}
+.otp input{flex:1;min-width:0;height:52px;text-align:center;font:600 22px "Fraunces",Georgia,serif;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:var(--r);padding:0;outline:0;transition:border-color .15s,box-shadow .15s}
+.otp input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(152,123,255,.28)}
+.otp.bad input{border-color:var(--err)}
+.cam{position:relative;aspect-ratio:16/10;background:#0e0d14;border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 16px}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .guide{position:absolute;inset:14% 10%;border:2px solid var(--purple);border-radius:var(--r)}
+.cam .chip{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:var(--r)}
+.list{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:12px;font-size:14.5px}
+.list li{display:flex;align-items:center;gap:12px}
+.dot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--purple);color:#171522;flex:none}
+.dot.wait{background:transparent;border:1.5px solid var(--line);color:var(--mute)}
+body{padding-bottom:64px}
+.jump{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--plum);color:#b9b2d6;font-size:12px}
+.jump button{border:1px solid rgba(244,240,255,.25);background:transparent;color:#F4F0FF;font:600 12px "DM Sans",sans-serif;padding:6px 10px;border-radius:var(--r);cursor:pointer}
+.jump button:hover{border-color:var(--purple);color:var(--purple)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1.hero path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="brand" aria-label="Campus Circle">
+    <div class="logo"><span class="mark"></span>campus circle</div>
+    <h1 class="hero">Your campus,<br>your <em>circle<svg viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M30 14C70 -2 168 4 188 38C204 70 120 90 62 80C14 72 -6 40 22 20C34 12 52 8 70 6"/></svg></em>.</h1>
+  </section>
+  <main class="panel"><div class="stage" id="stage"></div></main>
+</div>
+<nav class="jump" aria-label="Design preview"><span>Design preview, jump to:</span><button data-jump="1">1 Details</button><button data-jump="2">2 Email code</button><button data-jump="3">3 Campus</button><button data-jump="4">4 Card</button><button data-jump="5">5 Pending</button><button data-jump="6">6 Welcome</button></nav>
+<script>
+const EYE='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEOFF='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A9.7 9.7 0 0112 5c6.4 0 10 7 10 7a17 17 0 01-3.2 4M6.5 6.6C3.6 8.4 2 12 2 12s3.6 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 004.2 4.2"/></svg>';
+const SHIELD='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>';
+const ARROW='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const DEPTS=['Computer Science','Software Engineering','Artificial Intelligence','Electrical Engineering','Business Administration','Psychology','Media Studies','Other'];
+const NOTE=`<p class="verify">${SHIELD}<span>Campus Circle is for verified students only. Next we’ll check your email, then your student card. Nothing is verified until then.</span></p>`;
+const vals={name:'',username:'',email:'',password:'',roll:'',department:''};
+const $=id=>document.getElementById(id);
+let stream=null,timer=null;
+
+const field=(id,label,type,ph,ac,hint='')=>`<div class="f"><label for="${id}">${label}</label><div class="in" id="${id}-w"><input id="${id}" type="${type}" placeholder="${ph}" autocomplete="${ac}" autocapitalize="none" spellcheck="false">${type==='password'?`<button type="button" class="eye" data-act="eye" data-for="${id}" aria-label="Show password" aria-pressed="false">${EYE}</button>`:''}</div>${hint?`<p class="hint">${hint}</p>`:''}<p class="er" id="${id}-e" role="alert"></p></div>`;
+const bars=n=>`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const head=(n,h,s)=>`<p class="eyebrow">Sign up · ${n} of 4</p><h2>${h}</h2><p class="sub">${s}</p>${bars(n)}`;
+
+const views={
+1:()=>`<section class="view">${head(1,'Create your account','Your username is what other students see.')}<form data-step="1" novalidate>${field('name','Full name','text','As on your student card','name')}${field('username','Username','text','pick_a_username','username','3 to 20 characters: letters, numbers, _ or .')}${field('email','University email','email','you@university.edu.pk','email')}${field('password','Password','password','At least 8 characters','new-password','Use letters and numbers.')}<button class="btn" type="submit">Send me a code ${ARROW}</button></form><p class="alt">Already a member? <a class="link" href="#login">Log in</a></p></section>`,
+2:()=>`<section class="view">${head(2,'Check your email','We sent a 6-digit code to <b id="em"></b>.')}<form data-step="2" novalidate><div class="f"><label for="o0">Verification code</label><div class="otp" id="otp-w">${[0,1,2,3,4,5].map(i=>`<input id="o${i}" inputmode="numeric" maxlength="1" autocomplete="${i?'off':'one-time-code'}" aria-label="Digit ${i+1}">`).join('')}</div><p class="er" id="otp-e" role="alert"></p></div><button class="btn" type="submit">Verify email ${ARROW}</button></form><p class="alt">Didn’t get it? <button class="link" type="button" data-act="resend" id="rs" disabled>Resend code</button> <span id="t"></span></p><p class="alt" style="margin-top:8px">Wrong email? <button class="link" type="button" data-act="change">Change it</button></p><p class="hint" style="margin-top:14px">Preview only: any 6 digits will work.</p></section>`,
+3:()=>`<section class="view">${head(3,'Your campus details','Your roll number stays private and is never shown on your profile.')}<form data-step="3" novalidate>${field('roll','Roll number','text','e.g. BSCS-24-043','off')}<div class="f"><label for="department">Department</label><div class="in" id="department-w"><select id="department"><option value="">Choose your department</option>${DEPTS.map(d=>`<option>${d}</option>`).join('')}</select></div><p class="er" id="department-e" role="alert"></p></div><button class="btn" type="submit">Continue ${ARROW}</button></form></section>`,
+4:()=>`<section class="view">${head(4,'Verify your student card','Hold your card in front of the camera so we can check it.')}<div class="cam"><video id="vid" playsinline muted></video><div class="guide"></div><span class="chip" id="cs">Camera is off</span></div><button class="btn" type="button" data-act="cam">Open camera ${ARROW}</button><p class="alt" style="text-align:center"><button class="link" type="button" data-act="detect">Preview only: pretend a card was detected</button></p></section>`,
+5:()=>`<section class="view"><p class="eyebrow">Card received</p><h2>We’re confirming your account</h2><p class="sub">This usually takes 1 to 2 hours. We’ll email <b id="em"></b> as soon as it’s done.</p><ul class="list"><li><span class="dot">✓</span>Email verified</li><li><span class="dot">✓</span>Student card detected</li><li><span class="dot wait">…</span>Account confirmation, 1 to 2 hours</li></ul><button class="btn ghost" type="button" data-act="activate">Preview: account activated</button></section>`,
+6:()=>`<section class="view"><p class="eyebrow">You’re in</p><h2>Welcome to Campus Circle</h2><p class="sub">Your account is activated. Your campus, your circle.</p><button class="btn" type="button" data-act="restart">Enter Campus Circle ${ARROW}</button></section>`
+};
+
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+function save(){$('stage').querySelectorAll('input:not([id^="o"]),select').forEach(i=>vals[i.id]=i.value)}
+function show(n){
+  stopCam();clearInterval(timer);
+  $('stage').innerHTML=views[n]()+(n<=3?NOTE:'');
+  $('stage').querySelectorAll('input:not([id^="o"]),select').forEach(i=>i.value=vals[i.id]||'');
+  if($('em'))$('em').textContent=vals.email||'your university email';
+  if(n===2){let t=30;const rs=$('rs'),tx=$('t');tx.textContent='in '+t+'s';timer=setInterval(()=>{t--;if(t<=0){clearInterval(timer);rs.disabled=false;tx.textContent=''}else tx.textContent='in '+t+'s'},1000);$('o0').focus()}
+  scrollTo(0,0);
+}
+function check(rules){
+  let first=null;
+  for(const [id,msg,ok] of rules){
+    $(id+'-w').classList.toggle('bad',!ok);
+    $(id+'-e').textContent=ok?'':msg;
+    if(!ok&&!first)first=id;
+  }
+  if(first)$(first).focus();
+  return !first;
+}
+$('stage').addEventListener('submit',e=>{
+  e.preventDefault();const st=e.target.dataset.step;
+  if(st==='2'){
+    const d=[0,1,2,3,4,5].map(i=>$('o'+i).value).join('');
+    const ok=/^\d{6}$/.test(d);
+    $('otp-w').classList.toggle('bad',!ok);
+    $('otp-e').textContent=ok?'':'Enter the 6-digit code.';
+    if(ok)show(3);else $('o'+Math.max(0,d.length)).focus();
+    return;
+  }
+  save();const v=vals;
+  if(st==='1'){
+    if(check([
+      ['name','Enter your full name.',v.name.trim().length>=2],
+      ['username','Use 3 to 20 letters, numbers, _ or .',/^[a-z0-9_.]{3,20}$/i.test(v.username.trim())],
+      ['email','Use your university email (it ends in .edu or .edu.xx).',/^[^\s@]+@[^\s@]+\.edu(\.[a-z]{2})?$/i.test(v.email.trim())],
+      ['password','Use 8+ characters with letters and numbers.',v.password.length>=8&&/[A-Za-z]/.test(v.password)&&/\d/.test(v.password)]
+    ]))show(2);
+  }else if(st==='3'){
+    if(check([
+      ['roll','Enter your roll number.',/^[A-Za-z0-9 \/-]{3,20}$/.test(v.roll.trim())],
+      ['department','Choose your department.',!!v.department]
+    ]))show(4);
+  }
+});
+$('stage').addEventListener('input',e=>{
+  const t=e.target,id=t.id;if(!id)return;
+  if(t.closest('.otp')){
+    t.value=t.value.replace(/\D/g,'').slice(-1);
+    $('otp-w').classList.remove('bad');$('otp-e').textContent='';
+    const i=+id.slice(1);if(t.value&&i<5)$('o'+(i+1)).focus();
+    return;
+  }
+  $(id+'-w')?.classList.remove('bad');if($(id+'-e'))$(id+'-e').textContent='';
+});
+$('stage').addEventListener('keydown',e=>{
+  if(e.target.closest('.otp')&&e.key==='Backspace'&&!e.target.value){const i=+e.target.id.slice(1);if(i>0)$('o'+(i-1)).focus()}
+});
+$('stage').addEventListener('paste',e=>{
+  if(!e.target.closest('.otp'))return;
+  const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);
+  if(!d)return;e.preventDefault();
+  [...d].forEach((c,i)=>$('o'+i).value=c);
+  $('o'+Math.min(d.length,5)).focus();
+});
+$('stage').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='eye'){
+    const i=$(b.dataset.for),s=i.type==='password';
+    i.type=s?'text':'password';b.innerHTML=s?EYEOFF:EYE;
+    b.setAttribute('aria-pressed',s);b.setAttribute('aria-label',s?'Hide password':'Show password');
+  }
+  if(a==='change')show(1);
+  if(a==='resend'){b.disabled=true;show(2)}
+  if(a==='cam'){
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+      $('vid').srcObject=stream;await $('vid').play();
+      $('cs').textContent='Hold your card inside the frame';
+    }catch{$('cs').textContent='Camera isn’t available in this preview'}
+  }
+  if(a==='detect')show(5);
+  if(a==='activate')show(6);
+  if(a==='restart'){Object.keys(vals).forEach(k=>vals[k]='');show(1)}
+});
+document.querySelector('.jump').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b)show(+b.dataset.jump)});
+show(1);
+</script>
+</body>
+</html>
