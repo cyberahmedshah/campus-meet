@@ -83,14 +83,12 @@ input::placeholder{color:var(--mute);opacity:.75}
 .verify{display:flex;gap:12px;align-items:flex-start;margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .verify svg{flex:none;color:var(--purple);margin-top:2px}
 svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:860px){
-  .shell{grid-template-columns:1fr}
-  .brand{padding:24px 24px 28px;gap:22px}
-  h1.hero{font-size:clamp(40px,12vw,56px)}
-  .pitch,.index{display:none}
-  .panel{padding:28px 24px 36px}
-  .top{display:none}
-}
+.shell{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.brand{padding:24px max(24px,calc((100vw - 400px)/2)) 28px;gap:22px}
+h1.hero{font-size:clamp(40px,12vw,56px)}
+.pitch,.index,.top{display:none}
+.panel{padding:28px max(24px,calc((100vw - 400px)/2)) 36px}
+.stage{max-width:none;margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1.hero path{stroke-dashoffset:0}}
 </style>
 </head>
