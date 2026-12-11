@@ -1,7 +1,7 @@
 import '../styles/auth.css'
 import { ShieldIcon } from './icons'
 
-export default function AuthLayout({ topRight, children }) {
+export default function AuthLayout({ topRight, showNote = true, children }) {
   return (
     <div className="shell">
       <section className="brand" aria-label="Campus Circle">
@@ -31,12 +31,14 @@ export default function AuthLayout({ topRight, children }) {
         <div className="top">{topRight}</div>
         <div className="stage">
           {children}
-          <p className="verify">
-            <ShieldIcon />
-            <span>
-              Campus Circle is for verified students only. After you sign up, we’ll ask for your student card. Nothing is verified until then.
-            </span>
-          </p>
+          {showNote && (
+            <p className="verify">
+              <ShieldIcon />
+              <span>
+                Campus Circle is for verified students only. After you sign up, we’ll ask for your student card. Nothing is verified until then.
+              </span>
+            </p>
+          )}
         </div>
       </main>
     </div>
